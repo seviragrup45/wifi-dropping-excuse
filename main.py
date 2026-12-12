@@ -18,13 +18,14 @@ def validate_entry(entry: str) -> None:
     assert 0 < len(entry) <= 200, f"entry length invalid: {len(entry)}"
     # The joke must stay concrete: a real router detail has to be present.
     assert "microwave" in entry and "red light" in entry
+    assert entry.startswith("I didn't drop you"), "router must speak first"
 
 
 def main() -> None:
     validate_entry(ENTRY)
     output_path = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(ENTRY + "\n", encoding="utf-8")
+    output_path.write_text(ENTRY, encoding="utf-8")
     print(ENTRY)
 
 
